@@ -1,6 +1,5 @@
 function! s:NonSpecialMappings()
-  nnoremap <buffer> <F3> <Cmd>MundoToggle<CR>
-  ":<C-U>GundoToggle<CR>
+  nnoremap <buffer> <F3> <Cmd>Undotree<CR>
   noremap <buffer> <C-P> <Cmd>Files<CR>
   inoremap <buffer> <C-P> <Cmd>Files<CR>
   noremap <buffer> <F4> <Cmd>Buffer<CR>

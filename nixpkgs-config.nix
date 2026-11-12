@@ -34,5 +34,8 @@
       "google-chrome-beta"
       "google-chrome-dev"
       "claude-code"
+      "vimplugin-typescript-vim"
+      "vimplugin-vim-closetag"
+      "vimplugin-vim-nixhash"
     ];
 }

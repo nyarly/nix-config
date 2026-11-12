@@ -28,7 +28,7 @@ with pkgs;
   rdap # replaces whois
   nftables
   wmctrl
-  xorg.xmessage
+  xmessage
   playerctl
 
   signal-desktop

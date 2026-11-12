@@ -11,7 +11,7 @@ in
     IdentityFile = "~/.ssh/%h_rsa";
   };
 
-  matchBlocks = {
+  settings = {
     "*" = {
       controlPersist = "60m";
       controlMaster = "auto";
@@ -27,23 +27,19 @@ in
     };
 
     "github.com" = {
-      identityFile = pubkeys;
+      IdentityFile = pubkeys;
 
-      extraOptions = {
-        LogLevel = "QUIET";
-        ControlPersist = "300";
-        ServerAliveInterval = "15";
-        ServerAliveCountMax = "240";
-      };
+      LogLevel = "QUIET";
+      ControlPersist = "300";
+      ServerAliveInterval = "15";
+      ServerAliveCountMax = "240";
     };
 
     "bitbucket.org" = {
-      identityFile = pubkeys;
+      IdentityFile = pubkeys;
 
-      extraOptions = {
-        LogLevel = "QUIET";
-        ControlPersist = "300";
-      };
+      LogLevel = "QUIET";
+      ControlPersist = "300";
     };
   };
 }

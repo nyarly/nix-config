@@ -11,10 +11,13 @@ in
   extraConfig = (import config/neovim/manifest.nix) lib;
   #withNodeJs = true; # defaults false
 
+  withRuby = true; # now defaults false
+  withPython3 = false; # was true
+
   extraPackages = with pkgs; [
     gopls
     nil # nix LS
-    nixfmt-rfc-style
+    nixfmt
     impl
 
     go_1_25
@@ -36,7 +39,7 @@ in
     cue
     postgres-language-server
     # xxx testing out yaml-language-server PR
-    nodejs_20
+    nodejs
   ];
 
   plugins =
@@ -52,6 +55,7 @@ in
       dotVim = name: {
         plugin = if pkgs.vimPlugins ? ${name} then pkgs.vimPlugins.${name} else localNvimPlugins.${name};
         config = "\n" + builtins.readFile (config/neovim/plugin-config + "/${name}.vim");
+        type = "viml";
       };
       dotLua = name: {
         plugin = pkgs.vimPlugins.${name};
@@ -87,14 +91,14 @@ in
       (dotLua "nvim-cmp")
       direnv-vim
       Dockerfile-vim
-      echodoc
+      echodoc-vim
       errormarker-vim # LSP obsoletes?
       (dotVim "fzf-vim")
-      fzfWrapper
+      fzf-wrapper
       vim-gist
       (dotVim "gnupg")
       godoctor-vim
-      vim-mundo
+      # vim-mundo
       html5-vim
       IndentAnything
       (dotVim "indentLine") # indent markers

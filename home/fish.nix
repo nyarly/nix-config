@@ -17,11 +17,13 @@ in
 {
   enable = true;
 
-  package = (
-    unstable.fish.overrideAttrs (oldAttrs: {
-      cmakeFlags = [ ];
-    })
-  );
+  # unstable fish requires an extra line in the program module for completions to work...
+  #  package = (
+  #    unstable.fish.overrideAttrs (oldAttrs: {
+  #      cmakeFlags = [ ];
+  #      patches = oldAttrs.patches ++ [ ./packages/fish/remove_theme_migrate_test.patch ];
+  #    })
+  #  );
 
   shellInit = # fish
     ''

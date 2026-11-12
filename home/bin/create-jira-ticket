@@ -1,0 +1,15 @@
+#!/usr/bin/env fish
+
+acli jira workitem create --from-json (
+  acli jira workitem create --generate-json | yq -P "\
+    .summary = \"$summary\" |
+    .reporter = \"@me\" |
+    .type = \"Task\" |
+    .projectKey = \"DOP\" |
+    .labels = [] |
+    (.description.content[0].content[0].text = \"\") |
+    del(.additionalAttributes) |
+    del(.assignee) |
+    del(.parentIssueId) |
+    . " | vipe --suffix yaml | yq -o json | psub
+) | sed 's/.*Work item \(\S*\).*/\1/'

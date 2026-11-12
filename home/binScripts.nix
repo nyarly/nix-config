@@ -55,6 +55,11 @@ wrap (
       rofi
       util-linux
     ];
+    "create-jira-ticket" = [
+      fish
+      acli
+    ];
+
     "git-jira-branch" = [
       bash
       gitFull
@@ -81,7 +86,7 @@ wrap (
     ];
     "dim-screen" = [
       bash
-      xorg.xbacklight
+      xbacklight
     ];
     "quick-jira-task" = [
       moreutils
