@@ -7,6 +7,6 @@ git symbolic-ref HEAD | grep -q "^refs/heads/$branchname" || exit 1
 
 set -l summary (echo $branchname | sed 's/.*/\u&/; s/[-_]/ /g')
 
-set -l jira_id (create-jira-ticket)
+set -l jira_id (create-jira-ticket --summary=$summary)
 
 git jira-branch $jira_id

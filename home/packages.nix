@@ -2,12 +2,9 @@
   lib,
   pkgs,
   unstable,
-  localpkgs,
 }:
 let
-  binScripts = lib.filterAttrs (n: v: lib.isDerivation v) (
-    pkgs.callPackage ./binScripts.nix { pkgs = pkgs // localpkgs; }
-  );
+  binScripts = lib.filterAttrs (n: v: lib.isDerivation v) (pkgs.callPackage ./binScripts.nix { });
 in
 with pkgs;
 [
@@ -15,10 +12,10 @@ with pkgs;
   procs
   kalker
   biff
-  localpkgs.wrkflw
-  localpkgs.rofi-taskwarrior
-  localpkgs.confit
-  localpkgs.acli
+  wrkflw
+  acli
+  rofi-taskwarrior
+  confit
 
   fasd
   illum # should be made a service
@@ -32,7 +29,7 @@ with pkgs;
   playerctl
 
   signal-desktop
-  # localpkgs.signal
+  # XXX signal should go to
 
   gist
   codeowners

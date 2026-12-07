@@ -3,7 +3,6 @@
   config,
   pkgs,
   unstable,
-  localpkgs,
   ...
 }:
 
@@ -39,7 +38,6 @@ in
       lib
       pkgs
       unstable
-      localpkgs
       ;
   };
 

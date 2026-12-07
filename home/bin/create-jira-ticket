@@ -1,8 +1,10 @@
 #!/usr/bin/env fish
 
+argparse "s/summary=?" -- "$argv"
+
 acli jira workitem create --from-json (
   acli jira workitem create --generate-json | yq -P "\
-    .summary = \"$summary\" |
+    .summary = \"$_flag_summary\" |
     .reporter = \"@me\" |
     .type = \"Task\" |
     .projectKey = \"DOP\" |

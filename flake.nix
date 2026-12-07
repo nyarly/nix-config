@@ -8,6 +8,11 @@
 
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    preview = {
+      url = "github:nyarly/preview-overlay";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
@@ -15,12 +20,21 @@
       home-manager,
       nixpkgs-unstable,
       nixpkgs,
+      preview,
       ...
     }:
     let
       system = "x86_64-linux";
       username = "judson";
-      pkgs = nixpkgs.legacyPackages.${system};
+      pkgs = (
+        import nixpkgs {
+          inherit system;
+
+          config.allowUnfree = true;
+
+          overlays = [ preview.overlays.default ];
+        }
+      );
     in
     rec {
       packages.${system} = {
@@ -29,11 +43,6 @@
         confit = pkgs.callPackage home/packages/confit { };
         acli = pkgs.callPackage home/packages/acli.nix { };
         # signal = pkgs.callPackage home/packages/signal-desktop.nix {};
-        # meld = pkgs.callPackage home/packages/meld.nix {};
-        # trivy = pkgs.callPackage home/packages/trivy.nix {}; # >= 0.20
-        # lorri = pkgs.callPackage home/packages/lorri {};
-        # vim-markdown-composer = pkgs.callPackage home/packages/vim-markdown-composer.nix {};
-        # rhet-butler = pkgs.callPackage home/packages/rhet-butler {};
       };
 
       homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
@@ -45,7 +54,6 @@
             {
               _module.args = {
                 unstable = import nixpkgs-unstable { inherit (pkgs.stdenv.targetPlatform) system; };
-                localpkgs = packages.${system};
               };
             }
           )

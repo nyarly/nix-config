@@ -24,6 +24,8 @@
     in
     #builtins.elem (builtins.trace pkgname pkgname) [
     builtins.elem pkgname [
+      "acli"
+      "acli-unwrapped"
       "postman"
       "cockroach"
       "terraform" # BSL
